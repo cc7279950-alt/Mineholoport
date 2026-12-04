@@ -1,0 +1,1232 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aetheris — Digital Universe Portfolio</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'cyan-glow': '#00F0FF',
+        'electric-blue': '#3B82F6',
+        'violet-pulse': '#8B5CF6',
+        'midnight-void': '#060914',
+        'success': '#10B981',
+        'warning': '#F59E0B',
+        'primary': '#DBFCFF',
+        'on-primary': '#00363A',
+        'primary-container': '#00F0FF',
+        'on-primary-container': '#006970',
+        'secondary': '#ADC6FF',
+        'on-secondary': '#002E6A',
+        'secondary-container': '#0566D9',
+        'on-secondary-container': '#E6ECFF',
+        'tertiary': '#FAF3FF',
+        'on-tertiary': '#3C0091',
+        'tertiary-container': '#E1D2FF',
+        'on-tertiary-container': '#6D3BD7',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'background': '#060914',
+        'on-background': '#DFE1F6',
+        'surface': '#0F1321',
+        'surface-dim': '#090E1C',
+        'surface-bright': '#353948',
+        'surface-container-lowest': '#090E1C',
+        'surface-container-low': '#171B2A',
+        'surface-container': '#1B1F2E',
+        'surface-container-high': '#252939',
+        'surface-container-highest': '#303444',
+        'on-surface': '#DFE1F6',
+        'surface-variant': '#3B494B',
+        'on-surface-variant': '#B9CACB',
+        'outline': '#849495',
+        'outline-variant': '#3B494B',
+        'inverse-surface': '#DFE1F6',
+        'inverse-on-surface': '#2C303F',
+        'inverse-primary': '#006970',
+        'shadow': '#000000',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Space Grotesk"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['64px', { lineHeight: '68px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-md': ['48px', { lineHeight: '54px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.75px', fontWeight: '500' }],
+        'mono-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-tilt': '220ms',
+        'surface-enter': '380ms',
+        'surface-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-tilt': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-tilt': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;family=Geist:wght@400;500;600&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap;
+      direction: ltr; vertical-align: middle;
+    }
+
+    @keyframes orbit-slow {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes orbit-reverse {
+      0% { transform: rotate(360deg); }
+      100% { transform: rotate(0deg); }
+    }
+    @keyframes float-gentle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .animate-orbit-slow { animation: orbit-slow 24s linear infinite; }
+    .animate-orbit-reverse { animation: orbit-reverse 18s linear infinite; }
+    .animate-float-gentle { animation: float-gentle 6s ease-in-out infinite; }
+    .animate-float-delayed { animation: float-gentle 7s ease-in-out 2s infinite; }
+
+    .holo-card {
+      position: relative;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+    .holo-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(
+        420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(0, 240, 255, 0.14),
+        rgba(139, 92, 246, 0.06) 40%,
+        transparent 70%
+      );
+      opacity: 0;
+      transition: opacity 220ms ease-out;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .holo-card:hover::before {
+      opacity: 1;
+    }
+
+    .iridescent-border {
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.35), rgba(59, 130, 246, 0.2), rgba(139, 92, 246, 0.35));
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate-orbit-slow, .animate-orbit-reverse, .animate-float-gentle, .animate-float-delayed {
+        animation: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-background text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container overflow-x-hidden">
+
+  <!-- Ambient Cosmic Lighting & Three.js Canvas -->
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
+    <canvas id="universe-canvas" class="w-full h-full opacity-75"></canvas>
+    <div id="cursor-glow" class="fixed w-96 h-96 -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan-glow/10 blur-3xl pointer-events-none transition-transform duration-300 ease-out hidden md:block"></div>
+  </div>
+
+  <!-- Root Layout Container -->
+  <div class="relative z-10 min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Futuristic Floating Navigation -->
+    <header class="sticky top-0 z-50 px-gutter-md md:px-gutter-xl pt-gutter-md">
+      <nav aria-label="Primary Navigation" class="max-w-7xl mx-auto rounded-full bg-surface-container-low/80 backdrop-blur-xl border border-outline-variant/60 px-gutter-lg py-3 flex items-center justify-between gap-gutter-md shadow-[0_8px_32px_rgba(0,0,0,0.5)]">
+        <a href="#hero" class="flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-glow rounded-full">
+          <span class="w-8 h-8 rounded-full bg-primary-container/15 border border-cyan-glow flex items-center justify-center">
+            <span class="material-symbols-outlined text-cyan-glow text-body-lg" aria-hidden="true">deployed_code</span>
+          </span>
+          <span class="font-display text-title-lg text-on-surface tracking-tight" data-design-text-token="title-lg">CHAND</span>
+        </a>
+
+        <div class="hidden md:flex items-center gap-8">
+          <a href="#work" class="font-label text-label-lg text-on-surface-variant hover:text-cyan-glow transition-colors duration-state-change">Work</a>
+          <a href="#about" class="font-label text-label-lg text-on-surface-variant hover:text-cyan-glow transition-colors duration-state-change">About</a>
+          <a href="#capabilities" class="font-label text-label-lg text-on-surface-variant hover:text-cyan-glow transition-colors duration-state-change">Capabilities</a>
+          <a href="#process" class="font-label text-label-lg text-on-surface-variant hover:text-cyan-glow transition-colors duration-state-change">Process</a>
+          <a href="#testimonials" class="font-label text-label-lg text-on-surface-variant hover:text-cyan-glow transition-colors duration-state-change">Clients</a>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <!-- COMPONENT: badge-status -->
+          <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="hidden lg:inline-flex items-center gap-2 px-3 py-1 rounded-full bg-surface-container/80 border border-outline-variant text-primary font-mono">
+            <span class="w-2 h-2 rounded-full bg-success" aria-hidden="true"></span>
+            <span class="text-label-sm font-medium" data-design-text-token="label-sm">AVAILABLE FOR Q1 2027</span>
+          </span>
+
+          <!-- COMPONENT: button-primary -->
+          <a href="#contact" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-primary-container text-on-primary-container font-label font-semibold shadow-[0_0_20px_rgba(0,240,255,0.3)] hover:shadow-[0_0_28px_rgba(0,240,255,0.55)] hover:brightness-110 active:scale-[0.98] transition-all duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-glow">
+            <span class="text-label-lg font-semibold" data-design-text-token="label-lg">Contact</span>
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- HERO SECTION -->
+      <section id="hero" class="max-w-7xl mx-auto px-gutter-lg pt-12 pb-20 md:pt-20 md:pb-28">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+
+          <!-- Left Column: Typography & CTAs -->
+          <div class="lg:col-span-7 flex flex-col gap-6 hero-stagger">
+            <div class="inline-flex items-center gap-3 self-start px-3.5 py-1.5 rounded-full bg-surface-container-low/80 border border-outline-variant/70 backdrop-blur-md">
+              <span class="material-symbols-outlined text-cyan-glow text-label-lg" aria-hidden="true">auto_awesome</span>
+              <span class="font-mono text-label-sm text-primary uppercase" data-design-text-token="label-sm">CHAND // SPATIAL UI &amp; 3D ARCHITECT</span>
+            </div>
+
+            <h1 class="font-display text-display-lg-mobile md:text-display-lg text-on-surface text-balance uppercase tracking-tight" data-design-text-token="display-lg">
+              WELCOME TO MY <span class="text-cyan-glow">DIGITAL UNIVERSE</span>
+            </h1>
+
+            <p class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+              Designing The Future, One Pixel At A Time. Crafting immersive WebGL interfaces, spatial design systems, and high-converting digital products across AI, Fintech, SaaS, and Web3.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <!-- COMPONENT: button-primary -->
+              <a href="#work" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-primary-container text-on-primary-container font-label font-semibold shadow-[0_0_24px_rgba(0,240,255,0.4)] hover:shadow-[0_0_36px_rgba(0,240,255,0.65)] hover:brightness-110 active:scale-[0.98] transition-all duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-glow">
+                <span class="text-label-lg font-semibold" data-design-text-token="label-lg">Explore Universe</span>
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">south_east</span>
+              </a>
+
+              <!-- COMPONENT: button-secondary -->
+              <a href="#about" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-surface-container/60 backdrop-blur-md border border-outline-variant text-primary hover:border-cyan-glow hover:bg-surface-container-high/80 hover:shadow-[0_0_20px_rgba(0,240,255,0.2)] active:scale-[0.98] transition-all duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-glow">
+                <span class="text-label-lg font-semibold" data-design-text-token="label-lg">Inspect Architecture</span>
+              </a>
+            </div>
+
+            <!-- Hero Quick Telemetry -->
+            <div class="grid grid-cols-3 gap-6 pt-6 border-t border-outline-variant/40 max-w-lg">
+              <div>
+                <p class="font-display text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">12+</p>
+                <p class="font-mono text-label-sm text-on-surface-variant" data-design-text-token="label-sm">SHIPPED UNIVERSES</p>
+              </div>
+              <div>
+                <p class="font-display text-headline-md text-cyan-glow tabular-nums" data-design-text-token="headline-md">60 FPS</p>
+                <p class="font-mono text-label-sm text-on-surface-variant" data-design-text-token="label-sm">WEBGL RUNTIME</p>
+              </div>
+              <div>
+                <p class="font-display text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">14</p>
+                <p class="font-mono text-label-sm text-on-surface-variant" data-design-text-token="label-sm">AWWWARDS &amp; FWA</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: 3D Holographic Avatar + Rotating Rings + Floating UI Cards -->
+          <div class="lg:col-span-5 relative flex items-center justify-center min-h-96 py-8">
+            <!-- Rotating Orbital Rings -->
+            <div class="relative w-72 h-72 sm:w-80 sm:h-80 md:w-96 md:h-96 flex items-center justify-center">
+              <div class="absolute inset-0 rounded-full border border-cyan-glow/35 border-dashed animate-orbit-slow" aria-hidden="true"></div>
+              <div class="absolute inset-4 rounded-full border border-violet-pulse/45 animate-orbit-reverse" aria-hidden="true"></div>
+              <div class="absolute inset-8 rounded-full border border-electric-blue/30" aria-hidden="true"></div>
+
+              <!-- Holographic Avatar Core -->
+              <div class="relative w-56 h-56 sm:w-64 sm:h-64 rounded-full overflow-hidden border-2 border-cyan-glow/80 shadow-[0_0_60px_rgba(0,240,255,0.35)] bg-surface-container-lowest">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBN8KHxgB8ceDD4D2KWeMYZoIxIg4r4A_YRH65Ddto2sEnofyThr28QBtD07xEA0gi5ax6qGR6uAZX_4bC-q2Ju35_KZ05tSIo-wIZYZvV2cC7xQcZObCYXaXnMtqnz8vzsVgSEIORvH79atXlpftDw3V5wdR57ps43GiFY4GT9lR-4yPTOTP6fHPWaNrE3pHlB4ft9Dg-13z1pUyZRyM-GAQfRz08tE7IFGOedVZVI7XZG0dZd6zqSoQD9" alt="3D holographic portrait of CHAND" class="w-full h-full object-cover object-top">
+                <div class="absolute inset-0 bg-gradient-to-t from-background/55 via-transparent to-cyan-glow/15 pointer-events-none"></div>
+              </div>
+
+              <!-- Floating UI Card 1: Spatial Telemetry -->
+              <div class="animate-float-gentle absolute -top-2 -left-4 sm:-left-8 rounded-lg bg-surface-container/85 backdrop-blur-xl border border-cyan-glow/40 px-4 py-3 shadow-[0_12px_32px_rgba(0,0,0,0.6)]">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-2 h-2 rounded-full bg-cyan-glow shadow-[0_0_8px_rgba(0,240,255,0.9)]" aria-hidden="true"></span>
+                  <span class="font-mono text-label-sm text-primary" data-design-text-token="label-sm">R3F // SHADER ACTIVE</span>
+                </div>
+                <p class="font-display text-label-lg text-on-surface mt-1 tabular-nums">99.8% Frame Stability</p>
+              </div>
+
+              <!-- Floating UI Card 2: Design System Node -->
+              <div class="animate-float-delayed absolute -bottom-2 -right-2 sm:-right-6 rounded-lg bg-surface-container/85 backdrop-blur-xl border border-violet-pulse/50 px-4 py-3 shadow-[0_12px_32px_rgba(0,0,0,0.6)]">
+                <div class="flex items-center gap-2">
+                  <span class="material-symbols-outlined text-secondary text-label-lg" aria-hidden="true">layers</span>
+                  <span class="font-mono text-label-sm text-secondary" data-design-text-token="label-sm">TOKEN MATRIX</span>
+                </div>
+                <p class="font-display text-label-lg text-on-surface mt-1">Iridescent Glass v4.2</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- 12 PROJECTS SHOWCASE -->
+      <section id="work" class="max-w-7xl mx-auto px-gutter-lg py-16 md:py-24">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div class="flex flex-col gap-3">
+            <span class="font-mono text-label-sm text-cyan-glow uppercase" data-design-text-token="label-sm">SELECTED ARCHIVES // 01 — 12</span>
+            <h2 class="font-display text-display-md-mobile md:text-display-md text-on-surface text-balance" data-design-text-token="display-md">
+              Twelve Digital Universes
+            </h2>
+            <p class="text-body-md text-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-md">
+              Interactive 3D product architectures engineered across twelve distinct industries. Select any universe to inspect its system metrics and spatial craft.
+            </p>
+          </div>
+
+          <!-- Category Filter Pills -->
+          <div id="project-filters" class="flex flex-wrap items-center gap-2" role="tablist" aria-label="Filter projects by domain">
+            <button type="button" data-filter="all" class="filter-btn px-4 py-2 rounded-full bg-primary-container text-on-primary-container font-label text-label-lg font-semibold transition-all duration-state-change">All (12)</button>
+            <button type="button" data-filter="ai-saas" class="filter-btn px-4 py-2 rounded-full bg-surface-container-low/80 border border-outline-variant text-on-surface-variant hover:border-cyan-glow hover:text-primary font-label text-label-lg transition-all duration-state-change">AI &amp; SaaS</button>
+            <button type="button" data-filter="fintech-web3" class="filter-btn px-4 py-2 rounded-full bg-surface-container-low/80 border border-outline-variant text-on-surface-variant hover:border-cyan-glow hover:text-primary font-label text-label-lg transition-all duration-state-change">Fintech &amp; Crypto</button>
+            <button type="button" data-filter="spatial-consumer" class="filter-btn px-4 py-2 rounded-full bg-surface-container-low/80 border border-outline-variant text-on-surface-variant hover:border-cyan-glow hover:text-primary font-label text-label-lg transition-all duration-state-change">Spatial &amp; Lifestyle</button>
+          </div>
+        </div>
+
+        <!-- 12 Interactive 3D Project Cards Grid -->
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-project-id="01" data-category="ai-saas" tabindex="0" role="button" aria-label="Inspect Nebula Cloud OS case study" class="holo-card project-card group rounded-xl bg-surface-container-low/75 backdrop-blur-xl border border-outline-variant/60 overflow-hidden flex flex-col justify-between cursor-pointer transition-all duration-card-tilt ease-card-tilt hover:border-cyan-glow/75 hover:shadow-[0_0_32px_rgba(0,240,255,0.16)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-glow">
+            <div>
+              <div class="relative h-48 w-full overflow-hidden bg-surface-container-lowest">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCz3j6cMkzGH80r86TmJi7Hly0QMZ2QH4YEEShz3y5D7awRTdzkLOBNb15OvEJbxbK5X2lWyk1LcvZnfh1rU8n7U3zfotFSVVP3AoHN1kFx57Vph_VgMjTnBKPPhGiwEC01qkde62AwpKYM8n9PH5r5-PbTQdTcgJzmA2KZmoiP76m3WoZr1G6Yca0DAH3IeL0Aaf5ft4XH0Ze996hcTxmEecovoS8FcGuNDR7bwzUI44s5MQ" alt="Nebula Cloud OS 3D interface preview" loading="eager" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter ease-surface-enter">
+                <div class="absolute inset-0 bg-gradient-to-t from-surface-container-low via-transparent to-transparent"></div>
+              </div>
+              <div class="p-6 flex flex-col gap-3">
+                <header class="flex items-center justify-between gap-2">
+                  <span class="font-mono text-label-sm font-medium text-cyan-glow tabular-nums" data-design-text-token="label-sm">01 / SAAS</span>
+                  <span class="font-mono text-label-sm font-medium text-on-surface-variant tabular-nums" data-design-text-token="label-sm">2026</span>
+                </header>
+                <h3 class="font-headline text-title-lg text-on-surface group-hover:text-primary transition-colors" data-design-text-token="title-lg">Nebula Cloud OS</h3>
+                <p class="text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Distributed observability and real-time cluster telemetry workspace engineered with spatial 3D node graphs.</p>
+              </div>
+            </div>
+            <footer class="px-6 pb-6 pt-3 flex items-center justify-between border-t border-outline-variant/30">
+              <span class="font-mono text-label-sm font-medium text-secondary tabular-nums" data-design-text-token="label-sm">+42% Triage Speed</span>
+              <span class="material-symbols-outlined text-cyan-glow group-hover:translate-x-1 transition-transform duration-state-change" aria-hidden="true">arrow_forward</span>
+            </footer>
+          </article>
+
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-project-id="02" data-category="ai-saas" tabindex="0" role="button" aria-label="Inspect Synapse Neural Studio case study" class="holo-card project-card group rounded-xl bg-surface-container-low/75 backdrop-blur-xl border border-outline-variant/60 overflow-hidden flex flex-col justify-between cursor-pointer transition-all duration-card-tilt ease-card-tilt hover:border-cyan-glow/75 hover:shadow-[0_0_32px_rgba(0,240,255,0.16)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-glow">
+            <div>
+              <div class="relative h-48 w-full overflow-hidden bg-surface-container-lowest">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCAObkaN-wbKiNnx-4HWUQhZqlBzu6fykBq4nNxG4RuMfqsxMLOJd1tlX-YSE1iuOMWtbDnpyuev-yqMcHqcabQDs0gc0ZtpQTSWiDyWSCAivzyqTK9bSSdwjOpEqkc-2qCRchQOlctXFTXBj1vSCag0_zwjmC9wuVTZe3I-55OAfkBdSCgL8TOxlDVs3aFXDS2MEIdjs0jZszcKJn-zeTiFlXW5r6F3lGa3wwa-1fUNQ" alt="Synapse Neural Studio 3D interface preview" loading="eager" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter ease-surface-enter">
+                <div class="absolute inset-0 bg-gradient-to-t from-surface-container-low via-transparent to-transparent"></div>
+              </div>
+              <div class="p-6 flex flex-col gap-3">
+                <header class="flex items-center justify-between gap-2">
+                  <span class="font-mono text-label-sm font-medium text-cyan-glow tabular-nums" data-design-text-token="label-sm">02 / AI</span>
+                  <span class="font-mono text-label-sm font-medium text-on-surface-variant tabular-nums" data-design-text-token="label-sm">2026</span>
+                </header>
+                <h3 class="font-headline text-title-lg text-on-surface group-hover:text-primary transition-colors" data-design-text-token="title-lg">Synapse Neural Studio</h3>
+                <p class="text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Visual node-based LLM orchestration studio with live token streaming and multi-agent branching canvas.</p>
+              </div>
+            </div>
+            <footer class="px-6 pb-6 pt-3 flex items-center justify-between border-t border-outline-variant/30">
+              <span class="font-mono text-label-sm font-medium text-secondary tabular-nums" data-design-text-token="label-sm">3.2M Prompts / Day</span>
+              <span class="material-symbols-outlined text-cyan-glow group-hover:translate-x-1 transition-transform duration-state-change" aria-hidden="true">arrow_forward</span>
+            </footer>
+          </article>
+
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-project-id="03" data-category="fintech-web3" tabindex="0" role="button" aria-label="Inspect Quantum Vault Pay case study" class="holo-card project-card group rounded-xl bg-surface-container-low/75 backdrop-blur-xl border border-outline-variant/60 overflow-hidden flex flex-col justify-between cursor-pointer transition-all duration-card-tilt ease-card-tilt hover:border-cyan-glow/75 hover:shadow-[0_0_32px_rgba(0,240,255,0.16)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-glow">
+            <div>
+              <div class="relative h-48 w-full overflow-hidden bg-surface-container-lowest">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCj2M2wYkgbP4uLwpuQdrgSpc5EJoEtj1G78Uf5UurlXJReQVWgM5Wr3pYXjFWf7YByTz8uob9yieot61iqjHM4FaG5y2aP9me0ys0p9hlpU_dkzCour9yWeA4kzQ-xXJ12jejL42gYw2c636i1iSdzjgGLKeE1C-Ui2pTEKuN2GKgSjQBX6huxQfTx_xGdWqHfmundPUPRi0rpx5yNPG6hltu7iODVg20C0FRohamSRcHM56Ar4w" alt="Quantum Vault Pay 3D interface preview" loading="eager" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter ease-surface-enter">
+                <div class="absolute inset-0 bg-gradient-to-t from-surface-container-low via-transparent to-transparent"></div>
+              </div>
+              <div class="p-6 flex flex-col gap-3">
+                <header class="flex items-center justify-between gap-2">
+                  <span class="font-mono text-label-sm font-medium text-cyan-glow tabular-nums" data-design-text-token="label-sm">03 / FINTECH</span>
+                  <span class="font-mono text-label-sm font-medium text-on-surface-variant tabular-nums" data-design-text-token="label-sm">2026</span>
+                </header>
+                <h3 class="font-headline text-title-lg text-on-surface group-hover:text-primary transition-colors" data-design-text-token="title-lg">Quantum Vault Pay</h3>
+                <p class="text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Biometric treasury and multi-currency institutional card platform with real-time liquidity forecasting.</p>
+              </div>
+            </div>
+            <footer class="px-6 pb-6 pt-3 flex items-center justify-between border-t border-outline-variant/30">
+              <span class="font-mono text-label-sm font-medium text-secondary tabular-nums" data-design-text-token="label-sm">$1.8B Volume</span>
+              <span class="material-symbols-outlined text-cyan-glow group-hover:translate-x-1 transition-transform duration-state-change" aria-hidden="true">arrow_forward</span>
+            </footer>
+          </article>
+
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-project-id="04" data-category="spatial-consumer" tabindex="0" role="button" aria-label="Inspect Veloce Spatial Atelier case study" class="holo-card project-card group rounded-xl bg-surface-container-low/75 backdrop-blur-xl border border-outline-variant/60 overflow-hidden flex flex-col justify-between cursor-pointer transition-all duration-card-tilt ease-card-tilt hover:border-cyan-glow/75 hover:shadow-[0_0_32px_rgba(0,240,255,0.16)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-glow">
+            <div>
+              <div class="relative h-48 w-full overflow-hidden bg-surface-container-lowest">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCTryl9LAZvYfOvCRiaomtqzc5yUF4wf_YeweuN0AkPcxnZM29fAtPPRqh17YVHcHCbUDuXE9qWmgmPb0Vk7JJqxIXo6urLOT3kNUomz4gRrDb_1oOVbx5pQIIRVAPmfPY9oCyTmmGPUSKklH5gbvKrDlr2Zs0Kx-z3YjiWqQ3ggE1N1yd-9CYqRfuUx1sBiNiMuBtKwfhsMDr9FCrmZMsHiScF63lbaCdozvYGUwZxBF9SNXJm91MmgQ" alt="Veloce Spatial Atelier 3D interface preview" loading="eager" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter ease-surface-enter">
+                <div class="absolute inset-0 bg-gradient-to-t from-surface-container-low via-transparent to-transparent"></div>
+              </div>
+              <div class="p-6 flex flex-col gap-3">
+                <header class="flex items-center justify-between gap-2">
+                  <span class="font-mono text-label-sm font-medium text-cyan-glow tabular-nums" data-design-text-token="label-sm">04 / E-COMMERCE</span>
+                  <span class="font-mono text-label-sm font-medium text-on-surface-variant tabular-nums" data-design-text-token="label-sm">2026</span>
+                </header>
+                <h3 class="font-headline text-title-lg text-on-surface group-hover:text-primary transition-colors" data-design-text-token="title-lg">Veloce Spatial Atelier</h3>
+                <p class="text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Real-time 3D wearable configurator allowing shoppers to customize materials under studio lighting.</p>
+              </div>
+            </div>
+            <footer class="px-6 pb-6 pt-3 flex items-center justify-between border-t border-outline-variant/30">
+              <span class="font-mono text-label-sm font-medium text-secondary tabular-nums" data-design-text-token="label-sm">+68% Conversion</span>
+              <span class="material-symbols-outlined text-cyan-glow group-hover:translate-x-1 transition-transform duration-state-change" aria-hidden="true">arrow_forward</span>
+            </footer>
+          </article>
+
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-project-id="05" data-category="ai-saas" tabindex="0" role="button" aria-label="Inspect Helix Bio-Diagnostics case study" class="holo-card project-card group rounded-xl bg-surface-container-low/75 backdrop-blur-xl border border-outline-variant/60 overflow-hidden flex flex-col justify-between cursor-pointer transition-all duration-card-tilt ease-card-tilt hover:border-cyan-glow/75 hover:shadow-[0_0_32px_rgba(0,240,255,0.16)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-glow">
+            <div>
+              <div class="relative h-48 w-full overflow-hidden bg-surface-container-lowest">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD0zzqHVCFLdRZEkFMnFC17Iab8O1b-1AILuL3TxpZyvIbFafEBtyazXCJJX00jwYRVIl5Z4bX4ah8p2eNV0IYp5Z8vEy58iDrSrzopY_phJz03kpgoYlIujN2vYmJrOXxXO6NqYsKrmzyktuRpvP-wt92Bw7Q-xVt_cJeVUGpCcSDYSNmyPyvU7HQUjDF1oJeZUrvLqVQNAMgbZ7XPKTk4CF4mqjnwAEBPtrwy3uVTSO60pkZmx5-kEYo" alt="Helix Bio-Diagnostics 3D interface preview" loading="eager" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter ease-surface-enter">
+                <div class="absolute inset-0 bg-gradient-to-t from-surface-container-low via-transparent to-transparent"></div>
+              </div>
+              <div class="p-6 flex flex-col gap-3">
+                <header class="flex items-center justify-between gap-2">
+                  <span class="font-mono text-label-sm font-medium text-cyan-glow tabular-nums" data-design-text-token="label-sm">05 / HEALTHCARE</span>
+                  <span class="font-mono text-label-sm font-medium text-on-surface-variant tabular-nums" data-design-text-token="label-sm">2026</span>
+                </header>
+                <h3 class="font-headline text-title-lg text-on-surface group-hover:text-primary transition-colors" data-design-text-token="title-lg">Helix Bio-Diagnostics</h3>
+                <p class="text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Clinical genomic visualization suite translating cellular sequencing into high-contrast diagnostic layers.</p>
+              </div>
+            </div>
+            <footer class="px-6 pb-6 pt-3 flex items-center justify-between border-t border-outline-variant/30">
+              <span class="font-mono text-label-sm font-medium text-secondary tabular-nums" data-design-text-token="label-sm">99.4% Readability</span>
+              <span class="material-symbols-outlined text-cyan-glow group-hover:translate-x-1 transition-transform duration-state-change" aria-hidden="true">arrow_forward</span>
+            </footer>
+          </article>
+
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-project-id="06" data-category="spatial-consumer" tabindex="0" role="button" aria-label="Inspect Horizon Twin Estates case study" class="holo-card project-card group rounded-xl bg-surface-container-low/75 backdrop-blur-xl border border-outline-variant/60 overflow-hidden flex flex-col justify-between cursor-pointer transition-all duration-card-tilt ease-card-tilt hover:border-cyan-glow/75 hover:shadow-[0_0_32px_rgba(0,240,255,0.16)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-glow">
+            <div>
+              <div class="relative h-48 w-full overflow-hidden bg-surface-container-lowest">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrD-iHvCO-BPI5nuHrGqmdgl5HA6nK4CFfrdDoW0KRJWeBXieMhBVDCGjG4vl2zr1Jh_a8tCmbwXZbi3zempCsdRmPPc-XBRV9d38EbmWTg5kGOIE8pvAy4QD2RBsdF9c9o61u6AxoOAWgnabdT5ODhKdyZkWcsQwxVSnovyLF6pjJgvpnO5jWGsCy4JyEvfgl-tDIh_2xm6PocyQwe4nUGmMaFqS7FCOwItDjEAztsI6mf2Kw0fXm-cCQ" alt="Horizon Twin Estates 3D interface preview" loading="eager" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter ease-surface-enter">
+                <div class="absolute inset-0 bg-gradient-to-t from-surface-container-low via-transparent to-transparent"></div>
+              </div>
+              <div class="p-6 flex flex-col gap-3">
+                <header class="flex items-center justify-between gap-2">
+                  <span class="font-mono text-label-sm font-medium text-cyan-glow tabular-nums" data-design-text-token="label-sm">06 / REAL ESTATE</span>
+                  <span class="font-mono text-label-sm font-medium text-on-surface-variant tabular-nums" data-design-text-token="label-sm">2026</span>
+                </header>
+                <h3 class="font-headline text-title-lg text-on-surface group-hover:text-primary transition-colors" data-design-text-token="title-lg">Horizon Twin Estates</h3>
+                <p class="text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Interactive architectural digital twin explorer with solar-path simulation and smart-home telemetry.</p>
+              </div>
+            </div>
+            <footer class="px-6 pb-6 pt-3 flex items-center justify-between border-t border-outline-variant/30">
+              <span class="font-mono text-label-sm font-medium text-secondary tabular-nums" data-design-text-token="label-sm">4.6x Tour Engagement</span>
+              <span class="material-symbols-outlined text-cyan-glow group-hover:translate-x-1 transition-transform duration-state-change" aria-hidden="true">arrow_forward</span>
+            </footer>
+          </article>
+
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-project-id="07" data-category="fintech-web3" tabindex="0" role="button" aria-label="Inspect Aetheris DEX Protocol case study" class="holo-card project-card group rounded-xl bg-surface-container-low/75 backdrop-blur-xl border border-outline-variant/60 overflow-hidden flex flex-col justify-between cursor-pointer transition-all duration-card-tilt ease-card-tilt hover:border-cyan-glow/75 hover:shadow-[0_0_32px_rgba(0,240,255,0.16)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-glow">
+            <div>
+              <div class="relative h-48 w-full overflow-hidden bg-surface-container-lowest">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCxv17khJyD_rzeBMO34mBUDBwXnzDotduBYEez2IX-OxKFjxLsCkduobRQSRqEZ_hQuc08i13AaTgyevhDyD-vZDnRoh8MoTpQOfSHbbQWq_1UgOPOcxrAwbovlg2Dyj65PDhTc6e0j8agYtblIQUuk_jEnBj7m-lYDRdMABB-hI7MhZAaS-T_TTyYY5UmZFNmgmQt2Rw-jFA9svifDRKnLu6tM2GTFhQ5EEPWx9StyhzBv21J" alt="Aetheris DEX Protocol 3D interface preview" loading="eager" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter ease-surface-enter">
+                <div class="absolute inset-0 bg-gradient-to-t from-surface-container-low via-transparent to-transparent"></div>
+              </div>
+              <div class="p-6 flex flex-col gap-3">
+                <header class="flex items-center justify-between gap-2">
+                  <span class="font-mono text-label-sm font-medium text-cyan-glow tabular-nums" data-design-text-token="label-sm">07 / CRYPTO</span>
+                  <span class="font-mono text-label-sm font-medium text-on-surface-variant tabular-nums" data-design-text-token="label-sm">2026</span>
+                </header>
+                <h3 class="font-headline text-title-lg text-on-surface group-hover:text-primary transition-colors" data-design-text-token="title-lg">Aetheris DEX Protocol</h3>
+                <p class="text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Zero-slippage cross-chain liquidity terminal featuring a live 3D depth torus and instant swap routing.</p>
+              </div>
+            </div>
+            <footer class="px-6 pb-6 pt-3 flex items-center justify-between border-t border-outline-variant/30">
+              <span class="font-mono text-label-sm font-medium text-secondary tabular-nums" data-design-text-token="label-sm">$420M TVL</span>
+              <span class="material-symbols-outlined text-cyan-glow group-hover:translate-x-1 transition-transform duration-state-change" aria-hidden="true">arrow_forward</span>
+            </footer>
+          </article>
+
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-project-id="08" data-category="spatial-consumer" tabindex="0" role="button" aria-label="Inspect Orbit Autonomous Eats case study" class="holo-card project-card group rounded-xl bg-surface-container-low/75 backdrop-blur-xl border border-outline-variant/60 overflow-hidden flex flex-col justify-between cursor-pointer transition-all duration-card-tilt ease-card-tilt hover:border-cyan-glow/75 hover:shadow-[0_0_32px_rgba(0,240,255,0.16)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-glow">
+            <div>
+              <div class="relative h-48 w-full overflow-hidden bg-surface-container-lowest">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCzzz_YZ_w-1_EglOsX6WusOd2Hgt0oSWNaBFS2yGfA1g1YeNIgYeABQjVHGZ_fQg-D9scpaDhlgXe7QYzqsWhyKEV9_8JZtHY74XE3lQ-krM_Bu19mWgE0pxqkq9DGElUmWeA4b7vk10vzOIps--XExkKUMcqODKX2BH3SN_zIEoFrP4ygog_ctX5AT4MVUghKdmcg1go1Fl5FSjWGPfyPDDqRNiVw3dv2dSCSBx1TQ5nzAw" alt="Orbit Autonomous Eats 3D interface preview" loading="eager" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter ease-surface-enter">
+                <div class="absolute inset-0 bg-gradient-to-t from-surface-container-low via-transparent to-transparent"></div>
+              </div>
+              <div class="p-6 flex flex-col gap-3">
+                <header class="flex items-center justify-between gap-2">
+                  <span class="font-mono text-label-sm font-medium text-cyan-glow tabular-nums" data-design-text-token="label-sm">08 / FOOD DELIVERY</span>
+                  <span class="font-mono text-label-sm font-medium text-on-surface-variant tabular-nums" data-design-text-token="label-sm">2026</span>
+                </header>
+                <h3 class="font-headline text-title-lg text-on-surface group-hover:text-primary transition-colors" data-design-text-token="title-lg">Orbit Autonomous Eats</h3>
+                <p class="text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Autonomous drone and courier dispatch interface with live 3D city corridor tracking and thermal status.</p>
+              </div>
+            </div>
+            <footer class="px-6 pb-6 pt-3 flex items-center justify-between border-t border-outline-variant/30">
+              <span class="font-mono text-label-sm font-medium text-secondary tabular-nums" data-design-text-token="label-sm">14 Min Avg ETA</span>
+              <span class="material-symbols-outlined text-cyan-glow group-hover:translate-x-1 transition-transform duration-state-change" aria-hidden="true">arrow_forward</span>
+            </footer>
+          </article>
+
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-project-id="09" data-category="spatial-consumer" tabindex="0" role="button" aria-label="Inspect Stratos Orbital Concierge case study" class="holo-card project-card group rounded-xl bg-surface-container-low/75 backdrop-blur-xl border border-outline-variant/60 overflow-hidden flex flex-col justify-between cursor-pointer transition-all duration-card-tilt ease-card-tilt hover:border-cyan-glow/75 hover:shadow-[0_0_32px_rgba(0,240,255,0.16)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-glow">
+            <div>
+              <div class="relative h-48 w-full overflow-hidden bg-surface-container-lowest">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrClTMmeloBDTaiy9cWy-C_f0h0K48Psr8JD8UoO7oxSjvMvVtH8AWUMRvsTnJH6xP7kbyRpcYKMLyKU_7teZ1FcxKIOUrCsZQtxVKSvWnZBdIijUieCSX7BghuWOGqaC3LVfMZorjoziXJHkndVor8XE6kgz43cmQl2WuZOG3OaTd70OkAU9IAepq2J8StMkkrSc4hbDqQou7we6EHLfmZU2yX3rqdtq9hGx3iJS4MoF_Yr-yFA" alt="Stratos Orbital Concierge 3D interface preview" loading="eager" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter ease-surface-enter">
+                <div class="absolute inset-0 bg-gradient-to-t from-surface-container-low via-transparent to-transparent"></div>
+              </div>
+              <div class="p-6 flex flex-col gap-3">
+                <header class="flex items-center justify-between gap-2">
+                  <span class="font-mono text-label-sm font-medium text-cyan-glow tabular-nums" data-design-text-token="label-sm">09 / TRAVEL</span>
+                  <span class="font-mono text-label-sm font-medium text-on-surface-variant tabular-nums" data-design-text-token="label-sm">2026</span>
+                </header>
+                <h3 class="font-headline text-title-lg text-on-surface group-hover:text-primary transition-colors" data-design-text-token="title-lg">Stratos Orbital Concierge</h3>
+                <p class="text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Private aviation and spatial itinerary planner built around an interactive 3D planetary flight arc globe.</p>
+              </div>
+            </div>
+            <footer class="px-6 pb-6 pt-3 flex items-center justify-between border-t border-outline-variant/30">
+              <span class="font-mono text-label-sm font-medium text-secondary tabular-nums" data-design-text-token="label-sm">92 NPS Score</span>
+              <span class="material-symbols-outlined text-cyan-glow group-hover:translate-x-1 transition-transform duration-state-change" aria-hidden="true">arrow_forward</span>
+            </footer>
+          </article>
+
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-project-id="10" data-category="spatial-consumer" tabindex="0" role="button" aria-label="Inspect Pulse Biometric Ring case study" class="holo-card project-card group rounded-xl bg-surface-container-low/75 backdrop-blur-xl border border-outline-variant/60 overflow-hidden flex flex-col justify-between cursor-pointer transition-all duration-card-tilt ease-card-tilt hover:border-cyan-glow/75 hover:shadow-[0_0_32px_rgba(0,240,255,0.16)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-glow">
+            <div>
+              <div class="relative h-48 w-full overflow-hidden bg-surface-container-lowest">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBSmKS0XDk_dEuo2FyZGheV8nHVvq33hmQFzLBjbqAJFGkVT4eWWBICLY0UOM1mX8BZpSCJef1IEuQqz1Y4zDp-TcGnlKXFnh2NGnu0iSfx-QzlsoOfDJnNKhzpiVB7NALqD9jGoGAdSo9NNgNjIz9fulZbNn5_VFev6SyIVyMaKmNvlokwuGpXIaggdcdtoOVnGTNClbykW8fHDQw1tmQCXzKMA6LLKheB7IjBpjELo07bydus" alt="Pulse Biometric Ring 3D interface preview" loading="eager" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter ease-surface-enter">
+                <div class="absolute inset-0 bg-gradient-to-t from-surface-container-low via-transparent to-transparent"></div>
+              </div>
+              <div class="p-6 flex flex-col gap-3">
+                <header class="flex items-center justify-between gap-2">
+                  <span class="font-mono text-label-sm font-medium text-cyan-glow tabular-nums" data-design-text-token="label-sm">10 / FITNESS</span>
+                  <span class="font-mono text-label-sm font-medium text-on-surface-variant tabular-nums" data-design-text-token="label-sm">2026</span>
+                </header>
+                <h3 class="font-headline text-title-lg text-on-surface group-hover:text-primary transition-colors" data-design-text-token="title-lg">Pulse Biometric Ring</h3>
+                <p class="text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Wearable recovery and VO2 max coaching companion with fluid waveform telemetry and sleep staging.</p>
+              </div>
+            </div>
+            <footer class="px-6 pb-6 pt-3 flex items-center justify-between border-t border-outline-variant/30">
+              <span class="font-mono text-label-sm font-medium text-secondary tabular-nums" data-design-text-token="label-sm">1.1M Active Rings</span>
+              <span class="material-symbols-outlined text-cyan-glow group-hover:translate-x-1 transition-transform duration-state-change" aria-hidden="true">arrow_forward</span>
+            </footer>
+          </article>
+
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-project-id="11" data-category="ai-saas" tabindex="0" role="button" aria-label="Inspect Vector Revenue Matrix case study" class="holo-card project-card group rounded-xl bg-surface-container-low/75 backdrop-blur-xl border border-outline-variant/60 overflow-hidden flex flex-col justify-between cursor-pointer transition-all duration-card-tilt ease-card-tilt hover:border-cyan-glow/75 hover:shadow-[0_0_32px_rgba(0,240,255,0.16)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-glow">
+            <div>
+              <div class="relative h-48 w-full overflow-hidden bg-surface-container-lowest">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBWt3W0a2zALj0mDorzNoArXZNeOCXqTE_GD8XAXO6N1I9ugo3v2EemadAjYnpUOPpMNfvxuYZsrPVZ0KdSVUo9EnKvw86qeYbIO5QPiHKVZ6rTYaUq00Jg5tlH5XNxJy_SQbUKKSLZI1V6ZOdffbWtW48vW0ofZcRpGGEsp10jIHdYvpSaB8AW56H1NJxI4QmUS3CXy5h679M_zNRgJKdvCBceq6PHm_7g9u5lIhzVD4iQ" alt="Vector Revenue Matrix 3D interface preview" loading="eager" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter ease-surface-enter">
+                <div class="absolute inset-0 bg-gradient-to-t from-surface-container-low via-transparent to-transparent"></div>
+              </div>
+              <div class="p-6 flex flex-col gap-3">
+                <header class="flex items-center justify-between gap-2">
+                  <span class="font-mono text-label-sm font-medium text-cyan-glow tabular-nums" data-design-text-token="label-sm">11 / CRM</span>
+                  <span class="font-mono text-label-sm font-medium text-on-surface-variant tabular-nums" data-design-text-token="label-sm">2026</span>
+                </header>
+                <h3 class="font-headline text-title-lg text-on-surface group-hover:text-primary transition-colors" data-design-text-token="title-lg">Vector Revenue Matrix</h3>
+                <p class="text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Predictive enterprise pipeline command center with AI deal-risk scoring and keyboard-first triage.</p>
+              </div>
+            </div>
+            <footer class="px-6 pb-6 pt-3 flex items-center justify-between border-t border-outline-variant/30">
+              <span class="font-mono text-label-sm font-medium text-secondary tabular-nums" data-design-text-token="label-sm">+31% Win Rate</span>
+              <span class="material-symbols-outlined text-cyan-glow group-hover:translate-x-1 transition-transform duration-state-change" aria-hidden="true">arrow_forward</span>
+            </footer>
+          </article>
+
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-project-id="12" data-category="spatial-consumer" tabindex="0" role="button" aria-label="Inspect Kinetix 3D Collective case study" class="holo-card project-card group rounded-xl bg-surface-container-low/75 backdrop-blur-xl border border-outline-variant/60 overflow-hidden flex flex-col justify-between cursor-pointer transition-all duration-card-tilt ease-card-tilt hover:border-cyan-glow/75 hover:shadow-[0_0_32px_rgba(0,240,255,0.16)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-glow">
+            <div>
+              <div class="relative h-48 w-full overflow-hidden bg-surface-container-lowest">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCVq3sx87CmQM_UC4mWa0DB5M21XL0DGAjtOLDA7n6qhVMVE065TeEt07NUXYiaYnPx53C6gZVJC8i2Laj9rzjqD4QtE8QJjyxj_dl_ulHGRC87L3_Rup-VV5T8-X02Vn0uraexVTW_K9NivjTIRqs4MJvH_cpiAQlsueZKg7Qdar_Hqv-7OfDIGXNuEV9Jqy9RSJspuaCpEz67XP9MvRR-4lnQh6rWCPma_pmo6BAn-5Fpdio" alt="Kinetix 3D Collective 3D interface preview" loading="eager" decoding="async" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-surface-enter ease-surface-enter">
+                <div class="absolute inset-0 bg-gradient-to-t from-surface-container-low via-transparent to-transparent"></div>
+              </div>
+              <div class="p-6 flex flex-col gap-3">
+                <header class="flex items-center justify-between gap-2">
+                  <span class="font-mono text-label-sm font-medium text-cyan-glow tabular-nums" data-design-text-token="label-sm">12 / CREATIVE AGENCY</span>
+                  <span class="font-mono text-label-sm font-medium text-on-surface-variant tabular-nums" data-design-text-token="label-sm">2026</span>
+                </header>
+                <h3 class="font-headline text-title-lg text-on-surface group-hover:text-primary transition-colors" data-design-text-token="title-lg">Kinetix 3D Collective</h3>
+                <p class="text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">Avant-garde digital studio flagship featuring sculptural iridescent shaders and kinetic typography.</p>
+              </div>
+            </div>
+            <footer class="px-6 pb-6 pt-3 flex items-center justify-between border-t border-outline-variant/30">
+              <span class="font-mono text-label-sm font-medium text-secondary tabular-nums" data-design-text-token="label-sm">Awwwards SOTD</span>
+              <span class="material-symbols-outlined text-cyan-glow group-hover:translate-x-1 transition-transform duration-state-change" aria-hidden="true">arrow_forward</span>
+            </footer>
+          </article>
+        </div>
+      </section>
+
+      <!-- HOLOGRAPHIC ABOUT SECTION -->
+      <section id="about" class="max-w-7xl mx-auto px-gutter-lg py-16 md:py-24">
+        <div class="rounded-xl bg-surface-container-low/75 backdrop-blur-xl border border-outline-variant/60 p-8 md:p-12 shadow-[0_16px_48px_rgba(0,0,0,0.45)]">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-7 flex flex-col gap-5">
+              <span class="font-mono text-label-sm text-cyan-glow uppercase" data-design-text-token="label-sm">IDENTITY // HOLOGRAPHIC PROFILE</span>
+              <h2 class="font-display text-headline-lg-mobile md:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">
+                Where Spatial Computing Meets High-Precision Product Craft
+              </h2>
+              <p class="text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">
+                I am CHAND, a Creative Director and Senior Frontend Architect specializing in 3D web experiences, glassmorphic design systems, and tactile micro-interactions. Over the past eight years, I have partnered with seed-stage AI labs and Fortune 100 fintech teams to turn complex telemetry into luminous, effortless interfaces.
+              </p>
+              <div class="flex flex-wrap gap-3 pt-2">
+                <span class="px-3.5 py-1.5 rounded-full bg-surface-container border border-outline-variant font-mono text-label-sm text-primary">San Francisco / Remote</span>
+                <span class="px-3.5 py-1.5 rounded-full bg-surface-container border border-outline-variant font-mono text-label-sm text-secondary">React Three Fiber</span>
+                <span class="px-3.5 py-1.5 rounded-full bg-surface-container border border-outline-variant font-mono text-label-sm text-tertiary">Design Systems Lead</span>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+              <div class="rounded-lg bg-surface-container/80 border border-outline-variant/60 p-5 flex flex-col gap-1">
+                <span class="material-symbols-outlined text-cyan-glow mb-2" aria-hidden="true">deployed_code</span>
+                <p class="font-display text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">48+</p>
+                <p class="text-label-sm text-on-surface-variant font-mono" data-design-text-token="label-sm">3D PRODUCTS</p>
+              </div>
+              <div class="rounded-lg bg-surface-container/80 border border-outline-variant/60 p-5 flex flex-col gap-1">
+                <span class="material-symbols-outlined text-secondary mb-2" aria-hidden="true">speed</span>
+                <p class="font-display text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">100ms</p>
+                <p class="text-label-sm text-on-surface-variant font-mono" data-design-text-token="label-sm">INPUT LATENCY</p>
+              </div>
+              <div class="rounded-lg bg-surface-container/80 border border-outline-variant/60 p-5 flex flex-col gap-1">
+                <span class="material-symbols-outlined text-violet-pulse mb-2" aria-hidden="true">token</span>
+                <p class="font-display text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">$2.4B</p>
+                <p class="text-label-sm text-on-surface-variant font-mono" data-design-text-token="label-sm">CLIENT VALUATION</p>
+              </div>
+              <div class="rounded-lg bg-surface-container/80 border border-outline-variant/60 p-5 flex flex-col gap-1">
+                <span class="material-symbols-outlined text-cyan-glow mb-2" aria-hidden="true">workspace_premium</span>
+                <p class="font-display text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">14x</p>
+                <p class="text-label-sm text-on-surface-variant font-mono" data-design-text-token="label-sm">DESIGN AWARDS</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SKILLS & SERVICES -->
+      <section id="capabilities" class="max-w-7xl mx-auto px-gutter-lg py-16 md:py-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+
+          <!-- Skills Matrix -->
+          <div class="lg:col-span-5 flex flex-col gap-6">
+            <div>
+              <span class="font-mono text-label-sm text-cyan-glow uppercase" data-design-text-token="label-sm">CAPABILITY MATRIX</span>
+              <h2 class="font-display text-headline-lg-mobile md:text-headline-lg text-on-surface mt-2" data-design-text-token="headline-lg">Technical Arsenal</h2>
+            </div>
+
+            <div class="flex flex-col gap-4">
+              <div class="rounded-lg bg-surface-container-low/80 border border-outline-variant/60 p-5">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="font-label text-label-lg text-on-surface">Three.js / React Three Fiber / GLSL</span>
+                  <span class="font-mono text-label-sm text-cyan-glow tabular-nums">96%</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-surface-container-highest overflow-hidden">
+                  <div class="h-full w-11/12 rounded-full bg-primary-container"></div>
+                </div>
+              </div>
+
+              <div class="rounded-lg bg-surface-container-low/80 border border-outline-variant/60 p-5">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="font-label text-label-lg text-on-surface">React / TypeScript / Next.js</span>
+                  <span class="font-mono text-label-sm text-secondary tabular-nums">98%</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-surface-container-highest overflow-hidden">
+                  <div class="h-full w-full rounded-full bg-electric-blue"></div>
+                </div>
+              </div>
+
+              <div class="rounded-lg bg-surface-container-low/80 border border-outline-variant/60 p-5">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="font-label text-label-lg text-on-surface">GSAP / Framer Motion Choreography</span>
+                  <span class="font-mono text-label-sm text-tertiary tabular-nums">94%</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-surface-container-highest overflow-hidden">
+                  <div class="h-full w-11/12 rounded-full bg-violet-pulse"></div>
+                </div>
+              </div>
+
+              <div class="rounded-lg bg-surface-container-low/80 border border-outline-variant/60 p-5">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="font-label text-label-lg text-on-surface">Design Systems &amp; Figma Tokens</span>
+                  <span class="font-mono text-label-sm text-cyan-glow tabular-nums">97%</span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-surface-container-highest overflow-hidden">
+                  <div class="h-full w-full rounded-full bg-primary-container"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Services -->
+          <div class="lg:col-span-7 flex flex-col gap-6">
+            <div>
+              <span class="font-mono text-label-sm text-cyan-glow uppercase" data-design-text-token="label-sm">ENGAGEMENT MODELS</span>
+              <h2 class="font-display text-headline-lg-mobile md:text-headline-lg text-on-surface mt-2" data-design-text-token="headline-lg">Core Services</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+              <!-- COMPONENT: card-elevated -->
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="holo-card rounded-xl bg-surface-container-low/75 backdrop-blur-xl border border-outline-variant/60 p-6 flex flex-col gap-4 shadow-[0_8px_32px_rgba(0,0,0,0.45)] hover:border-cyan-glow/70 transition-colors duration-state-change">
+                <header class="flex items-start justify-between gap-4">
+                  <div>
+                    <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Spatial UI Architecture</h3>
+                    <p class="font-mono text-label-sm text-cyan-glow mt-1" data-design-text-token="label-sm">SERVICE // 01</p>
+                  </div>
+                  <span class="material-symbols-outlined text-cyan-glow" aria-hidden="true">view_in_ar</span>
+                </header>
+                <div>
+                  <p class="text-body-md text-on-surface-variant" data-design-text-token="body-md">End-to-end product design for SaaS, AI, and Web3 platforms featuring custom 3D scenes and glassmorphic depth.</p>
+                </div>
+              </article>
+
+              <!-- COMPONENT: card-elevated -->
+              <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="holo-card rounded-xl bg-surface-container-low/75 backdrop-blur-xl border border-outline-variant/60 p-6 flex flex-col gap-4 shadow-[0_8px_32px_rgba(0,0,0,0.45)] hover:border-violet-pulse/70 transition-colors duration-state-change">
+                <header class="flex items-start justify-between gap-4">
+                  <div>
+                    <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Interactive WebGL Builds</h3>
+                    <p class="font-mono text-label-sm text-secondary mt-1" data-design-text-token="label-sm">SERVICE // 02</p>
+                  </div>
+                  <span class="material-symbols-outlined text-secondary" aria-hidden="true">code_blocks</span>
+                </header>
+                <div>
+                  <p class="text-body-md text-on-surface-variant" data-design-text-token="body-md">Production React, TypeScript, and Three.js frontends engineered for 60 FPS cursor-reactive storytelling.</p>
+                </div>
+              </article>
+
+              <!-- COMPONENT: card-elevated-wide -->
+              <article class="holo-card rounded-xl bg-surface-container-low/75 backdrop-blur-xl border border-outline-variant/60 p-6 flex flex-col gap-4 shadow-[0_8px_32px_rgba(0,0,0,0.45)] hover:border-cyan-glow/70 transition-colors duration-state-change md:col-span-2">
+                <header class="flex items-start justify-between gap-4">
+                  <div>
+                    <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Holographic Design Systems</h3>
+                    <p class="font-mono text-label-sm font-medium text-cyan-glow mt-1" data-design-text-token="label-sm">SERVICE // 03</p>
+                  </div>
+                  <span class="material-symbols-outlined text-cyan-glow" aria-hidden="true">schema</span>
+                </header>
+                <div>
+                  <p class="text-body-md text-on-surface-variant" data-design-text-token="body-md">Multi-brand token architectures, WCAG-compliant dark-mode palettes, and documented Figma-to-Tailwind component kits that scale across engineering teams.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <!-- DESIGN PROCESS -->
+      <section id="process" class="max-w-7xl mx-auto px-gutter-lg py-16 md:py-24">
+        <div class="flex flex-col gap-3 mb-10">
+          <span class="font-mono text-label-sm font-medium text-cyan-glow uppercase" data-design-text-token="label-sm">EXECUTION PIPELINE</span>
+          <h2 class="font-display text-headline-lg-mobile md:text-headline-lg text-on-surface" data-design-text-token="headline-lg">Design Process</h2>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+          <div class="rounded-xl bg-surface-container-low/75 backdrop-blur-xl border border-outline-variant/60 p-6 flex flex-col gap-3">
+            <span class="font-mono text-label-sm font-medium text-cyan-glow tabular-nums">PHASE 01</span>
+            <h3 class="font-headline text-title-lg text-on-surface">Telemetry &amp; Audit</h3>
+            <p class="text-body-md text-on-surface-variant">Map user friction, business metrics, and spatial interaction opportunities before sketching.</p>
+          </div>
+          <div class="rounded-xl bg-surface-container-low/75 backdrop-blur-xl border border-outline-variant/60 p-6 flex flex-col gap-3">
+            <span class="font-mono text-label-sm font-medium text-secondary tabular-nums">PHASE 02</span>
+            <h3 class="font-headline text-title-lg text-on-surface">Spatial Architecture</h3>
+            <p class="text-body-md text-on-surface-variant">Establish information hierarchy, 3D depth layers, and responsive grid choreography.</p>
+          </div>
+          <div class="rounded-xl bg-surface-container-low/75 backdrop-blur-xl border border-outline-variant/60 p-6 flex flex-col gap-3">
+            <span class="font-mono text-label-sm font-medium text-tertiary tabular-nums">PHASE 03</span>
+            <h3 class="font-headline text-title-lg text-on-surface">3D Prototyping</h3>
+            <p class="text-body-md text-on-surface-variant">Build live shaders, GSAP transitions, and cursor-reactive glass components in browser.</p>
+          </div>
+          <div class="rounded-xl bg-surface-container-low/75 backdrop-blur-xl border border-outline-variant/60 p-6 flex flex-col gap-3">
+            <span class="font-mono text-label-sm font-medium text-cyan-glow tabular-nums">PHASE 04</span>
+            <h3 class="font-headline text-title-lg text-on-surface">Production Ship</h3>
+            <p class="text-body-md text-on-surface-variant">Deliver typed React components, performance budgets, and zero-drift design tokens.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- TESTIMONIALS -->
+      <section id="testimonials" class="max-w-7xl mx-auto px-gutter-lg py-16 md:py-24">
+        <div class="flex flex-col gap-3 mb-10">
+          <span class="font-mono text-label-sm font-medium text-cyan-glow uppercase" data-design-text-token="label-sm">TRANSMISSIONS</span>
+          <h2 class="font-display text-headline-lg-mobile md:text-headline-lg text-on-surface" data-design-text-token="headline-lg">Client Voices</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+          <blockquote class="rounded-xl bg-surface-container-low/75 backdrop-blur-xl border border-outline-variant/60 p-6 flex flex-col justify-between gap-6">
+            <p class="text-body-md text-on-surface text-pretty">
+              &#34;CHAND rebuilt our cloud observability workspace from the ground up. Operator triage time dropped by 42% in the first month, and the 3D topology view became our flagship sales demo.&#34;
+            </p>
+            <footer class="flex items-center justify-between border-t border-outline-variant/40 pt-4">
+              <div>
+                <p class="font-headline text-label-lg font-semibold text-on-surface">Mira Chen</p>
+                <p class="font-mono text-label-sm font-medium text-on-surface-variant">VP Product, Nebula Cloud</p>
+              </div>
+              <span class="material-symbols-outlined text-cyan-glow" aria-hidden="true">verified</span>
+            </footer>
+          </blockquote>
+
+          <blockquote class="rounded-xl bg-surface-container-low/75 backdrop-blur-xl border border-outline-variant/60 p-6 flex flex-col justify-between gap-6">
+            <p class="text-body-md text-on-surface text-pretty">
+              &#34;Rarely do you find a designer who writes production GLSL shaders and ships accessible TypeScript systems in the same sprint. Our Quantum Vault conversion rate doubled.&#34;
+            </p>
+            <footer class="flex items-center justify-between border-t border-outline-variant/40 pt-4">
+              <div>
+                <p class="font-headline text-label-lg font-semibold text-on-surface">Marcus Thorne</p>
+                <p class="font-mono text-label-sm font-medium text-on-surface-variant">CTO, Quantum Vault</p>
+              </div>
+              <span class="material-symbols-outlined text-secondary" aria-hidden="true">verified</span>
+            </footer>
+          </blockquote>
+
+          <blockquote class="rounded-xl bg-surface-container-low/75 backdrop-blur-xl border border-outline-variant/60 p-6 flex flex-col justify-between gap-6">
+            <p class="text-body-md text-on-surface text-pretty">
+              &#34;The holographic diagnostic interface made complex genomic data legible to clinicians in seconds. Precision craft with zero visual noise.&#34;
+            </p>
+            <footer class="flex items-center justify-between border-t border-outline-variant/40 pt-4">
+              <div>
+                <p class="font-headline text-label-lg font-semibold text-on-surface">Dr. Aria Patel</p>
+                <p class="font-mono text-label-sm font-medium text-on-surface-variant">Director, Helix Bio</p>
+              </div>
+              <span class="material-symbols-outlined text-tertiary" aria-hidden="true">verified</span>
+            </footer>
+          </blockquote>
+        </div>
+      </section>
+
+      <!-- FUTURISTIC CONTACT FORM -->
+      <section id="contact" class="max-w-4xl mx-auto px-gutter-lg py-16 md:py-24">
+        <div class="rounded-xl bg-surface-container-low/80 backdrop-blur-xl border border-cyan-glow/40 p-8 md:p-12 shadow-[0_0_48px_rgba(0,240,255,0.12)]">
+          <div class="flex flex-col gap-3 mb-8 text-center items-center">
+            <span class="font-mono text-label-sm font-medium text-cyan-glow uppercase" data-design-text-token="label-sm">OPEN CHANNEL // Q1 2027</span>
+            <h2 class="font-display text-display-md-mobile md:text-display-md text-on-surface text-balance" data-design-text-token="display-md">Launch Your Next Universe</h2>
+            <p class="text-body-md text-on-surface-variant max-w-prose" data-design-text-token="body-md">
+              Share your product vision, timeline, and goals. Encrypted direct response within 24 hours.
+            </p>
+          </div>
+
+          <form id="contact-form" class="flex flex-col gap-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <!-- COMPONENT: input-field-text -->
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-2">
+                <span class="font-label text-label-lg font-semibold text-on-surface" data-design-text-token="label-lg">Full Name</span>
+                <input type="text" required placeholder="Elena Vance" class="w-full px-4 py-3 rounded-md bg-surface-container-lowest/80 border border-outline-variant text-on-surface placeholder:text-outline focus:border-cyan-glow focus:ring-1 focus:ring-cyan-glow focus:outline-none transition-colors duration-state-change">
+              </label>
+
+              <!-- COMPONENT: input-field-icon -->
+              <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-2">
+                <span class="font-label text-label-lg font-semibold text-on-surface" data-design-text-token="label-lg">Work Email</span>
+                <div class="relative flex items-center">
+                  <span class="material-symbols-outlined absolute left-3.5 text-outline text-body-lg pointer-events-none" aria-hidden="true">alternate_email</span>
+                  <input type="email" required placeholder="elena@nebula.ai" inputmode="email" class="w-full pl-11 pr-4 py-3 rounded-md bg-surface-container-lowest/80 border border-outline-variant text-on-surface placeholder:text-outline focus:border-cyan-glow focus:ring-1 focus:ring-cyan-glow focus:outline-none transition-colors duration-state-change">
+                </div>
+              </label>
+            </div>
+
+            <label class="flex flex-col gap-2">
+              <span class="font-label text-label-lg font-semibold text-on-surface" data-design-text-token="label-lg">Project Scope &amp; Objectives</span>
+              <textarea rows="4" required placeholder="Describe your product domain, 3D or design system goals, and target launch window..." class="w-full px-4 py-3 rounded-md bg-surface-container-lowest/80 border border-outline-variant text-on-surface placeholder:text-outline focus:border-cyan-glow focus:ring-1 focus:ring-cyan-glow focus:outline-none transition-colors duration-state-change"></textarea>
+            </label>
+
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
+              <span id="form-status" class="font-mono text-label-sm font-medium text-on-surface-variant" role="status" aria-live="polite">
+                STATUS: CHANNEL READY
+              </span>
+
+              <!-- COMPONENT: button-primary -->
+              <button type="submit" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-primary-container text-on-primary-container font-label font-semibold shadow-[0_0_24px_rgba(0,240,255,0.35)] hover:shadow-[0_0_36px_rgba(0,240,255,0.6)] hover:brightness-110 active:scale-[0.98] transition-all duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-glow">
+                <span class="text-label-lg font-semibold" data-design-text-token="label-lg">Transmit Message</span>
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">send</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-outline-variant/40 bg-surface-dim/80 backdrop-blur-md">
+      <div class="max-w-7xl mx-auto px-gutter-lg py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="font-mono text-label-sm text-on-surface-variant">© 2026 CHAND STUDIO // DIGITAL UNIVERSE</p>
+        <div class="flex items-center gap-6">
+          <a href="#work" class="font-mono text-label-sm text-on-surface-variant hover:text-cyan-glow transition-colors">ARCHIVE (12)</a>
+          <a href="#about" class="font-mono text-label-sm text-on-surface-variant hover:text-cyan-glow transition-colors">PROFILE</a>
+          <a href="#contact" class="font-mono text-label-sm text-on-surface-variant hover:text-cyan-glow transition-colors">CONTACT</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- Interactive Case Study Modal -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-gutter-md bg-scrim/80 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="relative w-full max-w-2xl rounded-xl bg-surface-container-low border border-cyan-glow/50 shadow-[0_24px_64px_rgba(0,0,0,0.85)] overflow-hidden">
+      <div class="relative h-64 w-full bg-surface-container-lowest">
+        <img id="modal-image" src alt class="w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-t from-surface-container-low via-transparent to-transparent"></div>
+        <!-- COMPONENT: button-icon -->
+        <button id="modal-close" type="button" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" aria-label="Close case study" class="absolute top-4 right-4 inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container/80 backdrop-blur-md border border-outline-variant text-on-surface hover:text-cyan-glow hover:border-cyan-glow transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-glow">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="p-6 md:p-8 flex flex-col gap-4">
+        <div class="flex items-center justify-between gap-2">
+          <span id="modal-tag" class="font-mono text-label-sm text-cyan-glow uppercase">01 / SAAS</span>
+          <span id="modal-metric" class="font-mono text-label-sm text-secondary tabular-nums">+42% Speed</span>
+        </div>
+        <h3 id="modal-title" class="font-display text-headline-lg-mobile md:text-headline-lg text-on-surface">Project Title</h3>
+        <p id="modal-desc" class="text-body-md text-on-surface-variant">Detailed architectural summary.</p>
+        <div id="modal-stack" class="flex flex-wrap gap-2 pt-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <script data-stitch-original-script="71f223e5f6598ff5===../../images/proj_saas.jpg|||1ef8feb28d4fca94===../../images/proj_ai.jpg|||eb4c7426f869bad4===../../images/proj_fintech.jpg|||827da3efdd3dec3f===../../images/proj_ecommerce.jpg|||6d23df60dc401653===../../images/proj_healthcare.jpg|||0b0027b3bc1b21de===../../images/proj_realestate.jpg|||cf92aad075c7509a===../../images/proj_crypto.jpg|||31ee6e8ff9541d7f===../../images/proj_food.jpg|||34d2fb34ec392e79===../../images/proj_travel.jpg|||ab42b32d2f4a9ee5===../../images/proj_fitness.jpg|||d329f0b04b4e98e8===../../images/proj_crm.jpg|||60fb3fdaf184e46e===../../images/proj_agency.jpg">
+    const PROJECTS = [
+      {
+        id: '01',
+        domain: 'SAAS',
+        category: 'ai-saas',
+        title: 'Nebula Cloud OS',
+        metric: '+42% Triage Speed',
+        image: 'https://lh3.googleusercontent.com/aida/ALJJyrCz3j6cMkzGH80r86TmJi7Hly0QMZ2QH4YEEShz3y5D7awRTdzkLOBNb15OvEJbxbK5X2lWyk1LcvZnfh1rU8n7U3zfotFSVVP3AoHN1kFx57Vph_VgMjTnBKPPhGiwEC01qkde62AwpKYM8n9PH5r5-PbTQdTcgJzmA2KZmoiP76m3WoZr1G6Yca0DAH3IeL0Aaf5ft4XH0Ze996hcTxmEecovoS8FcGuNDR7bwzUI44s5MQ',
+        summary: 'Distributed observability and real-time cluster telemetry workspace engineered with spatial 3D node graphs.',
+        stack: ['React', 'Three.js', 'TypeScript', 'Design System']
+      },
+      {
+        id: '02',
+        domain: 'AI',
+        category: 'ai-saas',
+        title: 'Synapse Neural Studio',
+        metric: '3.2M Prompts / Day',
+        image: 'https://lh3.googleusercontent.com/aida/ALJJyrCAObkaN-wbKiNnx-4HWUQhZqlBzu6fykBq4nNxG4RuMfqsxMLOJd1tlX-YSE1iuOMWtbDnpyuev-yqMcHqcabQDs0gc0ZtpQTSWiDyWSCAivzyqTK9bSSdwjOpEqkc-2qCRchQOlctXFTXBj1vSCag0_zwjmC9wuVTZe3I-55OAfkBdSCgL8TOxlDVs3aFXDS2MEIdjs0jZszcKJn-zeTiFlXW5r6F3lGa3wwa-1fUNQ',
+        summary: 'Visual node-based LLM orchestration studio with live token streaming and multi-agent branching canvas.',
+        stack: ['Next.js', 'WebGL', 'GSAP', 'Tailwind CSS']
+      },
+      {
+        id: '03',
+        domain: 'FINTECH',
+        category: 'fintech-web3',
+        title: 'Quantum Vault Pay',
+        metric: '$1.8B Volume',
+        image: 'https://lh3.googleusercontent.com/aida/ALJJyrCj2M2wYkgbP4uLwpuQdrgSpc5EJoEtj1G78Uf5UurlXJReQVWgM5Wr3pYXjFWf7YByTz8uob9yieot61iqjHM4FaG5y2aP9me0ys0p9hlpU_dkzCour9yWeA4kzQ-xXJ12jejL42gYw2c636i1iSdzjgGLKeE1C-Ui2pTEKuN2GKgSjQBX6huxQfTx_xGdWqHfmundPUPRi0rpx5yNPG6hltu7iODVg20C0FRohamSRcHM56Ar4w',
+        summary: 'Biometric treasury and multi-currency institutional card platform with real-time liquidity forecasting.',
+        stack: ['TypeScript', 'Framer Motion', 'Design Tokens']
+      },
+      {
+        id: '04',
+        domain: 'E-COMMERCE',
+        category: 'spatial-consumer',
+        title: 'Veloce Spatial Atelier',
+        metric: '+68% Conversion',
+        image: 'https://lh3.googleusercontent.com/aida/ALJJyrCTryl9LAZvYfOvCRiaomtqzc5yUF4wf_YeweuN0AkPcxnZM29fAtPPRqh17YVHcHCbUDuXE9qWmgmPb0Vk7JJqxIXo6urLOT3kNUomz4gRrDb_1oOVbx5pQIIRVAPmfPY9oCyTmmGPUSKklH5gbvKrDlr2Zs0Kx-z3YjiWqQ3ggE1N1yd-9CYqRfuUx1sBiNiMuBtKwfhsMDr9FCrmZMsHiScF63lbaCdozvYGUwZxBF9SNXJm91MmgQ',
+        summary: 'Real-time 3D wearable configurator allowing shoppers to customize materials under studio lighting.',
+        stack: ['React Three Fiber', 'GLSL', 'Shopify Headless']
+      },
+      {
+        id: '05',
+        domain: 'HEALTHCARE',
+        category: 'ai-saas',
+        title: 'Helix Bio-Diagnostics',
+        metric: '99.4% Readability',
+        image: 'https://lh3.googleusercontent.com/aida/ALJJyrD0zzqHVCFLdRZEkFMnFC17Iab8O1b-1AILuL3TxpZyvIbFafEBtyazXCJJX00jwYRVIl5Z4bX4ah8p2eNV0IYp5Z8vEy58iDrSrzopY_phJz03kpgoYlIujN2vYmJrOXxXO6NqYsKrmzyktuRpvP-wt92Bw7Q-xVt_cJeVUGpCcSDYSNmyPyvU7HQUjDF1oJeZUrvLqVQNAMgbZ7XPKTk4CF4mqjnwAEBPtrwy3uVTSO60pkZmx5-kEYo',
+        summary: 'Clinical genomic visualization suite translating cellular sequencing into high-contrast diagnostic layers.',
+        stack: ['React', 'D3.js', 'Three.js', 'WCAG AA']
+      },
+      {
+        id: '06',
+        domain: 'REAL ESTATE',
+        category: 'spatial-consumer',
+        title: 'Horizon Twin Estates',
+        metric: '4.6x Tour Engagement',
+        image: 'https://lh3.googleusercontent.com/aida/ALJJyrD-iHvCO-BPI5nuHrGqmdgl5HA6nK4CFfrdDoW0KRJWeBXieMhBVDCGjG4vl2zr1Jh_a8tCmbwXZbi3zempCsdRmPPc-XBRV9d38EbmWTg5kGOIE8pvAy4QD2RBsdF9c9o61u6AxoOAWgnabdT5ODhKdyZkWcsQwxVSnovyLF6pjJgvpnO5jWGsCy4JyEvfgl-tDIh_2xm6PocyQwe4nUGmMaFqS7FCOwItDjEAztsI6mf2Kw0fXm-cCQ',
+        summary: 'Interactive architectural digital twin explorer with solar-path simulation and smart-home telemetry.',
+        stack: ['Three.js', 'GSAP', 'TypeScript']
+      },
+      {
+        id: '07',
+        domain: 'CRYPTO',
+        category: 'fintech-web3',
+        title: 'Aetheris DEX Protocol',
+        metric: '$420M TVL',
+        image: 'https://lh3.googleusercontent.com/aida/ALJJyrCxv17khJyD_rzeBMO34mBUDBwXnzDotduBYEez2IX-OxKFjxLsCkduobRQSRqEZ_hQuc08i13AaTgyevhDyD-vZDnRoh8MoTpQOfSHbbQWq_1UgOPOcxrAwbovlg2Dyj65PDhTc6e0j8agYtblIQUuk_jEnBj7m-lYDRdMABB-hI7MhZAaS-T_TTyYY5UmZFNmgmQt2Rw-jFA9svifDRKnLu6tM2GTFhQ5EEPWx9StyhzBv21J',
+        summary: 'Zero-slippage cross-chain liquidity terminal featuring a live 3D depth torus and instant swap routing.',
+        stack: ['Web3', 'Three.js', 'Tailwind CSS']
+      },
+      {
+        id: '08',
+        domain: 'FOOD DELIVERY',
+        category: 'spatial-consumer',
+        title: 'Orbit Autonomous Eats',
+        metric: '14 Min Avg ETA',
+        image: 'https://lh3.googleusercontent.com/aida/ALJJyrCzzz_YZ_w-1_EglOsX6WusOd2Hgt0oSWNaBFS2yGfA1g1YeNIgYeABQjVHGZ_fQg-D9scpaDhlgXe7QYzqsWhyKEV9_8JZtHY74XE3lQ-krM_Bu19mWgE0pxqkq9DGElUmWeA4b7vk10vzOIps--XExkKUMcqODKX2BH3SN_zIEoFrP4ygog_ctX5AT4MVUghKdmcg1go1Fl5FSjWGPfyPDDqRNiVw3dv2dSCSBx1TQ5nzAw',
+        summary: 'Autonomous drone and courier dispatch interface with live 3D city corridor tracking and thermal status.',
+        stack: ['React', 'Mapbox GL', 'Framer Motion']
+      },
+      {
+        id: '09',
+        domain: 'TRAVEL',
+        category: 'spatial-consumer',
+        title: 'Stratos Orbital Concierge',
+        metric: '92 NPS Score',
+        image: 'https://lh3.googleusercontent.com/aida/ALJJyrClTMmeloBDTaiy9cWy-C_f0h0K48Psr8JD8UoO7oxSjvMvVtH8AWUMRvsTnJH6xP7kbyRpcYKMLyKU_7teZ1FcxKIOUrCsZQtxVKSvWnZBdIijUieCSX7BghuWOGqaC3LVfMZorjoziXJHkndVor8XE6kgz43cmQl2WuZOG3OaTd70OkAU9IAepq2J8StMkkrSc4hbDqQou7we6EHLfmZU2yX3rqdtq9hGx3iJS4MoF_Yr-yFA',
+        summary: 'Private aviation and spatial itinerary planner built around an interactive 3D planetary flight arc globe.',
+        stack: ['Three.js', 'GSAP', 'TypeScript']
+      },
+      {
+        id: '10',
+        domain: 'FITNESS',
+        category: 'spatial-consumer',
+        title: 'Pulse Biometric Ring',
+        metric: '1.1M Active Rings',
+        image: 'https://lh3.googleusercontent.com/aida/ALJJyrBSmKS0XDk_dEuo2FyZGheV8nHVvq33hmQFzLBjbqAJFGkVT4eWWBICLY0UOM1mX8BZpSCJef1IEuQqz1Y4zDp-TcGnlKXFnh2NGnu0iSfx-QzlsoOfDJnNKhzpiVB7NALqD9jGoGAdSo9NNgNjIz9fulZbNn5_VFev6SyIVyMaKmNvlokwuGpXIaggdcdtoOVnGTNClbykW8fHDQw1tmQCXzKMA6LLKheB7IjBpjELo07bydus',
+        summary: 'Wearable recovery and VO2 max coaching companion with fluid waveform telemetry and sleep staging.',
+        stack: ['React Native', 'WebGL', 'Design System']
+      },
+      {
+        id: '11',
+        domain: 'CRM',
+        category: 'ai-saas',
+        title: 'Vector Revenue Matrix',
+        metric: '+31% Win Rate',
+        image: 'https://lh3.googleusercontent.com/aida/ALJJyrBWt3W0a2zALj0mDorzNoArXZNeOCXqTE_GD8XAXO6N1I9ugo3v2EemadAjYnpUOPpMNfvxuYZsrPVZ0KdSVUo9EnKvw86qeYbIO5QPiHKVZ6rTYaUq00Jg5tlH5XNxJy_SQbUKKSLZI1V6ZOdffbWtW48vW0ofZcRpGGEsp10jIHdYvpSaB8AW56H1NJxI4QmUS3CXy5h679M_zNRgJKdvCBceq6PHm_7g9u5lIhzVD4iQ',
+        summary: 'Predictive enterprise pipeline command center with AI deal-risk scoring and keyboard-first triage.',
+        stack: ['React', 'TypeScript', 'Tailwind CSS']
+      },
+      {
+        id: '12',
+        domain: 'CREATIVE AGENCY',
+        category: 'spatial-consumer',
+        title: 'Kinetix 3D Collective',
+        metric: 'Awwwards SOTD',
+        image: 'https://lh3.googleusercontent.com/aida/ALJJyrCVq3sx87CmQM_UC4mWa0DB5M21XL0DGAjtOLDA7n6qhVMVE065TeEt07NUXYiaYnPx53C6gZVJC8i2Laj9rzjqD4QtE8QJjyxj_dl_ulHGRC87L3_Rup-VV5T8-X02Vn0uraexVTW_K9NivjTIRqs4MJvH_cpiAQlsueZKg7Qdar_Hqv-7OfDIGXNuEV9Jqy9RSJspuaCpEz67XP9MvRR-4lnQh6rWCPma_pmo6BAn-5Fpdio',
+        summary: 'Avant-garde digital studio flagship featuring sculptural iridescent shaders and kinetic typography.',
+        stack: ['React Three Fiber', 'GSAP', 'GLSL']
+      }
+    ];
+
+    function renderProjects(filter) {
+      const cards = document.querySelectorAll('.project-card');
+      cards.forEach(card => {
+        const cat = card.getAttribute('data-category');
+        const show = filter === 'all' || cat === filter;
+        card.classList.toggle('hidden', !show);
+      });
+    }
+
+    function attachCardInteractions() {
+      const cards = document.querySelectorAll('.holo-card');
+      cards.forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          card.style.setProperty('--mouse-x', `${x}px`);
+          card.style.setProperty('--mouse-y', `${y}px`);
+          const rotateY = ((x / rect.width) - 0.5) * 7;
+          const rotateX = ((y / rect.height) - 0.5) * -7;
+          card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(4px)`;
+        });
+        card.addEventListener('mouseleave', () => {
+          card.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateZ(0px)';
+        });
+
+        const pid = card.getAttribute('data-project-id');
+        if (pid) {
+          const openModal = () => showProjectModal(pid);
+          card.addEventListener('click', openModal);
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openModal();
+            }
+          });
+        }
+      });
+    }
+
+    function showProjectModal(id) {
+      const p = PROJECTS.find(item => item.id === id);
+      const modal = document.getElementById('project-modal');
+      if (!p || !modal) return;
+      const cardImg = document.querySelector(`.project-card[data-project-id="${id}"] img`);
+      document.getElementById('modal-image').src = (cardImg && cardImg.getAttribute('src')) || p.image;
+      document.getElementById('modal-image').alt = p.title;
+      document.getElementById('modal-tag').textContent = `${p.id} / ${p.domain}`;
+      document.getElementById('modal-metric').textContent = p.metric;
+      document.getElementById('modal-title').textContent = p.title;
+      document.getElementById('modal-desc').textContent = p.summary;
+      document.getElementById('modal-stack').innerHTML = p.stack.map(t =>
+        `<span class="px-3 py-1 rounded-full bg-surface-container border border-outline-variant font-mono text-label-sm text-primary">${t}</span>`
+      ).join('');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeProjectModal() {
+      const modal = document.getElementById('project-modal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function initThreeUniverse() {
+      if (typeof THREE === 'undefined') return;
+      const canvas = document.getElementById('universe-canvas');
+      if (!canvas) return;
+      try {
+        const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        renderer.setSize(window.innerWidth, window.innerHeight);
+
+        const scene = new THREE.Scene();
+        const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 100);
+        camera.position.z = 12;
+
+        // Animated Particle Field
+        const count = 420;
+        const positions = new Float32Array(count * 3);
+        const colors = new Float32Array(count * 3);
+        const cyan = new THREE.Color('#00F0FF');
+        const violet = new THREE.Color('#8B5CF6');
+        const blue = new THREE.Color('#3B82F6');
+
+        for (let i = 0; i < count; i++) {
+          positions[i * 3] = (Math.random() - 0.5) * 32;
+          positions[i * 3 + 1] = (Math.random() - 0.5) * 22;
+          positions[i * 3 + 2] = (Math.random() - 0.5) * 16;
+          const pick = i % 3 === 0 ? cyan : (i % 3 === 1 ? violet : blue);
+          colors[i * 3] = pick.r;
+          colors[i * 3 + 1] = pick.g;
+          colors[i * 3 + 2] = pick.b;
+        }
+
+        const geo = new THREE.BufferGeometry();
+        geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+        geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+        const mat = new THREE.PointsMaterial({ size: 0.08, vertexColors: true, transparent: true, opacity: 0.75 });
+        const particles = new THREE.Points(geo, mat);
+        scene.add(particles);
+
+        // Subtle Wireframe Torus
+        const torusGeo = new THREE.TorusGeometry(4.2, 0.035, 16, 100);
+        const torusMat = new THREE.MeshBasicMaterial({ color: 0x00F0FF, wireframe: true, transparent: true, opacity: 0.12 });
+        const torus = new THREE.Mesh(torusGeo, torusMat);
+        torus.position.set(4.5, 0.5, -4);
+        scene.add(torus);
+
+        let mouseX = 0, mouseY = 0;
+        window.addEventListener('mousemove', (e) => {
+          mouseX = (e.clientX / window.innerWidth - 0.5) * 0.6;
+          mouseY = (e.clientY / window.innerHeight - 0.5) * 0.6;
+          const glow = document.getElementById('cursor-glow');
+          if (glow) {
+            glow.style.left = `${e.clientX}px`;
+            glow.style.top = `${e.clientY}px`;
+          }
+        });
+
+        window.addEventListener('resize', () => {
+          camera.aspect = window.innerWidth / window.innerHeight;
+          camera.updateProjectionMatrix();
+          renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        const animate = () => {
+          requestAnimationFrame(animate);
+          particles.rotation.y += 0.0006;
+          particles.rotation.x += 0.0002;
+          torus.rotation.x += 0.002;
+          torus.rotation.y += 0.003;
+          camera.position.x += (mouseX - camera.position.x) * 0.04;
+          camera.position.y += (-mouseY - camera.position.y) * 0.04;
+          renderer.render(scene, camera);
+        };
+        animate();
+      } catch (err) {
+        // Fallback silently if WebGL is unavailable in headless mode
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderProjects('all');
+      attachCardInteractions();
+      initThreeUniverse();
+
+      // Filter Buttons
+      const filterButtons = document.querySelectorAll('.filter-btn');
+      filterButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterButtons.forEach(b => {
+            b.className = 'filter-btn px-4 py-2 rounded-full bg-surface-container-low/80 border border-outline-variant text-on-surface-variant hover:border-cyan-glow hover:text-primary font-label text-label-lg transition-all duration-state-change';
+          });
+          btn.className = 'filter-btn px-4 py-2 rounded-full bg-primary-container text-on-primary-container font-label text-label-lg font-semibold transition-all duration-state-change';
+          renderProjects(btn.getAttribute('data-filter'));
+        });
+      });
+
+      // Modal Close
+      document.getElementById('modal-close')?.addEventListener('click', closeProjectModal);
+      document.getElementById('project-modal')?.addEventListener('click', (e) => {
+        if (e.target.id === 'project-modal') closeProjectModal();
+      });
+
+      // Contact Form
+      document.getElementById('contact-form')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const status = document.getElementById('form-status');
+        if (status) {
+          status.textContent = 'TRANSMISSION RECEIVED // RESPONSE WITHIN 24H';
+          status.classList.remove('text-on-surface-variant');
+          status.classList.add('text-cyan-glow');
+        }
+        e.target.reset();
+      });
+
+      // GSAP Entrance
+      if (typeof gsap !== 'undefined') {
+        gsap.from('.hero-stagger > *', {
+          y: 12,
+          duration: 0.55,
+          stagger: 0.06,
+          ease: 'power3.out',
+          clearProps: 'transform'
+        });
+      }
+    });
+  </script>
+
+
+</body></html>
